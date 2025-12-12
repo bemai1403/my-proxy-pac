@@ -1,24 +1,24 @@
 function FindProxyForURL(url, host) {
-    // دامنه‌های یوتیوب و گوگل ویدیو (برای پخش روان)
+    // دامنه‌های یوتیوب و گوگل (برای پخش HD روان)
     if (dnsDomainIs(host, ".youtube.com") ||
         dnsDomainIs(host, ".googlevideo.com") ||
         dnsDomainIs(host, ".ytimg.com") ||
         dnsDomainIs(host, ".ggpht.com") ||
         shExpMatch(host, "*youtube*") ||
         shExpMatch(host, "*googlevideo*")) {
-        // failover به ۱۰ پروکسی US elite – یکی یکی امتحان می‌کنه
-        return "PROXY 144.125.164.158:8080; " +
-               "PROXY 3.232.220.76:80; " +
-               "PROXY 34.135.166.24:80; " +
-               "PROXY 154.17.224.118:80; " +
-               "PROXY 38.54.101.90:80; " +
-               "PROXY 13.92.20.105:9080; " +
-               "PROXY 209.97.150.167:8080; " +
-               "PROXY 32.223.6.94:80; " +
-               "PROXY 23.247.136.254:80; " +
-               "PROXY 50.122.86.118:80; " +
+        // failover به ۱۰ پروکسی US elite/anonymous تازه (دسامبر ۲۰۲۵)
+        return "PROXY 216.229.112.25:8080; " +
+               "PROXY 34.234.201.164:80; " +
+               "PROXY 144.125.164.158:8080; " +
+               "PROXY 74.50.77.58:9090; " +
+               "PROXY 144.125.164.222:8080; " +
+               "PROXY 136.61.112.82:8080; " +
+               "PROXY 152.70.137.18:8888; " +
+               "PROXY 199.217.98.100:2525; " +
+               "PROXY 52.188.28.218:3128; " +
+               "PROXY 52.202.30.36:80; " +
                "DIRECT";
     }
-    // بقیه ترافیک مستقیم (بدون پروکسی)
+    // بقیه مستقیم
     return "DIRECT";
 }
